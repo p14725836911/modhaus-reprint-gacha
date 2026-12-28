@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MODHAUS 5TH ANNIVERSARY: Reprint Series — Objekt 模擬抽卡機</title>
+  <meta name="description" content="ARTMS（82種 / 407張）與 tripleS（39種 / 804張）MODHAUS 5TH ANNIVERSARY Reprint Series 均等機率 Objekt 模擬抽卡機與收藏圖鑑網頁遊戲。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MODHAUS 5TH ANNIVERSARY: Reprint Series — Objekt 模擬抽卡機" />
+  <meta property="og:description" content="免費體驗 ARTMS 與 tripleS Reprint Series 均等機率抽卡，完整收錄 1,211 張實卡圖鑑！" />
+  <meta name="theme-color" content="#08090e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='10' y='4' width='44' height='56' rx='9' fill='url(%23g)'/%3E%3Crect x='16' y='11' width='32' height='36' rx='5' fill='%2308090e' fill-opacity='0.35'/%3E%3Ccircle cx='32' cy='53' r='2.5' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-group="artms">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">MODHAUS 5TH</div>
+        <div class="brand-text">
+          <h1>Reprint Series 模擬抽卡機</h1>
+          <p class="brand-sub">Objekt 均等機率抽卡 &amp; 收藏圖鑑</p>
+        </div>
+      </div>
+
+      <!-- Group Switcher -->
+      <div class="group-switcher" role="tablist" aria-label="選擇團體">
+        <button id="btn-group-artms" class="group-tab active" data-group="artms" role="tab" aria-selected="true">
+          <span class="group-dot artms-dot"></span>
+          <span class="group-name">ARTMS</span>
+          <span class="group-meta" id="meta-artms">82種 · 407張</span>
+        </button>
+        <button id="btn-group-triples" class="group-tab" data-group="triples" role="tab" aria-selected="false">
+          <span class="group-dot triples-dot"></span>
+          <span class="group-name">tripleS</span>
+          <span class="group-meta" id="meta-triples">39種 · 804張</span>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-sound" class="btn-header-ghost" title="切換抽卡音效" aria-pressed="true">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span id="label-sound">音效開</span>
+        </button>
+        <button id="btn-share" class="btn-header-ghost" title="複製目前戰績分享給朋友">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>分享戰績</span>
+        </button>
+        <button id="btn-reset" class="btn-outline-danger" title="重置抽卡與圖鑑紀錄">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Mode Switcher (Gacha / Album) -->
+    <div class="view-nav-bar">
+      <div class="view-tabs" role="tablist">
+        <button id="tab-gacha" class="view-tab active" data-view="gacha" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          <span>模擬抽卡</span>
+        </button>
+        <button id="tab-album" class="view-tab" data-view="album" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>收藏圖鑑</span>
+          <span class="tab-pill" id="album-tab-badge">0 / 407</span>
+        </button>
+      </div>
+
+      <!-- Summary Progress Strip -->
+      <div class="stats-strip">
+        <div class="stat-chip">
+          <span class="stat-label">總抽數</span>
+          <span class="stat-val mono" id="stat-total-pulls">0</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">圖鑑收集</span>
+          <span class="stat-val mono" id="stat-unique-cards">0 / 407</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">編號解鎖</span>
+          <span class="stat-val mono" id="stat-unique-types">0 / 82</span>
+        </div>
+        <div class="stat-chip progress-chip">
+          <div class="progress-top">
+            <span class="stat-label">完成度</span>
+            <span class="stat-val mono" id="stat-percent">0.0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="stat-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GACHA VIEW ==================== -->
+    <section id="view-gacha" class="view-section active">
+      <div class="gacha-layout">
+        <!-- Gacha Control Banner -->
+        <div class="gacha-hero glass-panel">
+          <div class="hero-top">
+            <div>
+              <div class="hero-eyebrow" id="hero-eyebrow">ARTMS · MODHAUS 5TH ANNIVERSARY</div>
+              <h2 class="hero-title" id="hero-title">Reprint Series 均等機率卡池</h2>
+              <p class="hero-desc" id="hero-pool-info">目前卡池共 407 張（82 種編號）｜每張卡片機率完全相同：0.2457%（1 / 407）</p>
+            </div>
+            <div class="hero-controls-right">
+              <label class="pool-select-wrap">
+                <span class="control-label">抽卡成員池</span>
+                <select id="gacha-member-filter" class="select-input">
+                  <option value="ALL">全部成員（全池均等）</option>
+                </select>
+              </label>
+              <label class="pool-select-wrap">
+                <span class="control-label">季別限定</span>
+                <select id="gacha-season-filter" class="select-input">
+                  <option value="ALL">全部季別</option>
+                </select>
+              </label>
+              <label class="toggle-chip" title="跳過翻牌動畫，快速抽卡">
+                <input type="checkbox" id="toggle-fast-pull" />
+                <span class="toggle-slider"></span>
+                <span>快速抽卡</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pull Action Buttons -->
+          <div class="pull-buttons">
+            <button id="btn-pull-1" class="pull-btn pull-btn-primary" data-count="1">
+              <span class="pull-btn-main">單抽 1 張</span>
+              <span class="pull-btn-sub">1× Objekt</span>
+            </button>
+            <button id="btn-pull-10" class="pull-btn pull-btn-accent" data-count="10">
+              <span class="pull-btn-main">十連抽</span>
+              <span class="pull-btn-sub">10× Objekts</span>
+            </button>
+            <button id="btn-pull-50" class="pull-btn pull-btn-secondary" data-count="50">
+              <span class="pull-btn-main">五十連抽</span>
+              <span class="pull-btn-sub">50× Objekts</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Latest Pull Result Stage -->
+        <div class="result-stage glass-panel">
+          <div class="stage-header">
+            <div class="stage-title-wrap">
+              <h3>本次抽卡結果</h3>
+              <span id="result-summary-badge" class="result-badge hidden"></span>
+            </div>
+            <div class="stage-actions">
+              <button id="btn-open-album-from-gacha" class="btn-ghost-sm">前往查看圖鑑 →</button>
+            </div>
+          </div>
+
+          <div id="pull-results-empty" class="empty-stage">
+            <div class="empty-card-silhouette">
+              <div class="empty-card-inner">
+                <span class="empty-logo">COSMO</span>
+                <span class="empty-label">OBJEKT</span>
+              </div>
+            </div>
+            <p class="empty-title">按下上方按鈕開始抽卡</p>
+            <p class="empty-sub">卡池內每張卡片抽取機率完全一致，抽到的卡片將自動收錄至圖鑑中。</p>
+          </div>
+
+          <div id="pull-results-grid" class="pull-grid hidden"></div>
+        </div>
+
+        <!-- Recent History Log -->
+        <div class="history-panel glass-panel">
+          <div class="stage-header">
+            <div class="stage-title-wrap">
+              <h3>近期抽卡紀錄</h3>
+              <span class="muted-text" id="history-count-label">最多保留最近 100 抽</span>
+            </div>
+            <button id="btn-toggle-history" class="btn-ghost-sm">收合</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="history-empty">尚未有抽卡紀錄</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ALBUM VIEW ==================== -->
+    <section id="view-album" class="view-section">
+      <!-- Season Progress Pills -->
+      <div class="season-bar" id="album-season-bar"></div>
+
+      <!-- Album Filters Toolbar -->
+      <div class="album-toolbar glass-panel">
+        <div class="toolbar-row">
+          <div class="filter-group">
+            <label class="filter-item">
+              <span class="control-label">成員篩選</span>
+              <select id="album-member-filter" class="select-input">
+                <option value="ALL">全部成員</option>
+              </select>
+            </label>
+            <label class="filter-item">
+              <span class="control-label">收集狀態</span>
+              <select id="album-status-filter" class="select-input">
+                <option value="ALL">全部卡片</option>
+                <option value="OWNED">僅顯示已獲得</option>
+                <option value="MISSING">僅顯示未獲得</option>
+              </select>
+            </label>
+            <label class="filter-item search-item">
+              <span class="control-label">搜尋編號 / 成員</span>
+              <input id="album-search" type="search" class="text-input" placeholder="例如 315Z、KimLip、SeoYeon..." />
+            </label>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="segmented" role="group" aria-label="檢視方式">
+              <button id="mode-cards" class="seg-btn active" data-mode="cards">卡片網格</button>
+              <button id="mode-grouped" class="seg-btn" data-mode="grouped">依編號分組</button>
+            </div>
+            <label class="toggle-chip" title="讓尚未抽到的卡片也顯示原圖預覽">
+              <input type="checkbox" id="toggle-reveal-locked" />
+              <span class="toggle-slider"></span>
+              <span>預覽未獲得圖片</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="toolbar-footer">
+          <span id="album-filter-summary" class="muted-text">顯示 407 張卡片</span>
+          <span class="muted-text">圖片來源：<a href="https://cosmoexplorer.net/" target="_blank" rel="noopener noreferrer" class="ext-link">cosmoexplorer.net</a></span>
+        </div>
+      </div>
+
+      <!-- Album Grid / Grouped Container -->
+      <div id="album-container" class="album-container"></div>
+    </section>
+  </main>
+
+  <!-- Card Detail Modal -->
+  <div id="card-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
+    <div class="modal-dialog card-modal-dialog">
+      <button id="modal-close" class="modal-close-btn" aria-label="關閉">&times;</button>
+      <div class="card-modal-body">
+        <div class="modal-card-stage">
+          <div id="modal-card-tilt" class="modal-objekt-frame">
+            <img id="modal-card-img" src="" alt="" referrerpolicy="no-referrer" />
+            <div class="holo-sheen"></div>
+            <div id="modal-locked-overlay" class="modal-locked-tag hidden">尚未獲得</div>
+          </div>
+        </div>
+        <div class="modal-card-info">
+          <div class="modal-badges">
+            <span id="modal-artist-badge" class="pill-badge">ARTMS</span>
+            <span id="modal-season-badge" class="pill-badge pill-season">Atom01</span>
+            <span id="modal-no-badge" class="pill-badge mono">315Z</span>
+          </div>
+          <h3 id="modal-card-title" class="modal-title">Atom01 HeeJin 315Z</h3>
+          <div class="modal-meta-grid">
+            <div class="meta-box">
+              <span class="meta-label">成員</span>
+              <span id="modal-member" class="meta-val">HeeJin</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">持有數量</span>
+              <span id="modal-owned-count" class="meta-val mono">0 張</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">首次獲得</span>
+              <span id="modal-first-pull" class="meta-val">—</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">全池單張機率</span>
+              <span id="modal-prob" class="meta-val mono">0.2457%</span>
+            </div>
+          </div>
+          <div class="modal-footer-actions">
+            <a id="modal-cosmo-link" href="https://cosmoexplorer.net/" target="_blank" rel="noopener noreferrer" class="btn-primary-link">
+              在 CosmoExplorer 查看 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-dialog reset-modal-dialog">
+      <h3 id="reset-modal-title">重置抽卡與圖鑑紀錄</h3>
+      <p class="reset-desc">請選擇要清除的紀錄範圍，重置後抽卡次數與圖鑑收集狀態將會歸零。</p>
+      <div class="reset-options">
+        <button id="btn-reset-current" class="btn-danger-solid">
+          僅重置目前團體（<span id="reset-current-group-name">ARTMS</span>）
+        </button>
+        <button id="btn-reset-all" class="btn-outline-danger-full">
+          重置全部團體（ARTMS + tripleS）
+        </button>
+        <button id="btn-reset-cancel" class="btn-ghost-full">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
