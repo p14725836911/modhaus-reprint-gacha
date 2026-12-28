@@ -536,6 +536,49 @@ html, body {
   color: var(--text);
 }
 
+/* Member Quick-Pick Bar */
+.member-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.member-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.16s ease;
+}
+
+.member-pill:hover {
+  color: var(--text);
+  border-color: var(--glass-border-strong);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.member-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+
+.member-pill .mp-cnt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
 /* Pull Buttons */
 .pull-buttons {
   display: grid;

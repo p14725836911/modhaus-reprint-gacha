@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MODHAUS 5TH ANNIVERSARY: Reprint Series — Objekt 模擬抽卡機</title>
-  <meta name="description" content="ARTMS（82種 / 407張）與 tripleS（39種 / 804張）MODHAUS 5TH ANNIVERSARY Reprint Series 均等機率 Objekt 模擬抽卡機與收藏圖鑑網頁遊戲。" />
+  <meta name="description" content="ARTMS（5成員 / 425張）與 tripleS（24成員 / 1,127張）MODHAUS 5TH ANNIVERSARY Reprint Series 官方成員別均等機率 Objekt 模擬抽卡機與收藏圖鑑網頁遊戲。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MODHAUS 5TH ANNIVERSARY: Reprint Series — Objekt 模擬抽卡機" />
-  <meta property="og:description" content="免費體驗 ARTMS 與 tripleS Reprint Series 均等機率抽卡，完整收錄 1,211 張實卡圖鑑！" />
+  <meta property="og:description" content="對應官網 shop.cosmo.fans 每位成員精準編號清單！免費體驗 ARTMS 與 tripleS 均等機率抽卡，完整收錄 1,552 張實卡圖鑑！" />
   <meta name="theme-color" content="#08090e" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='10' y='4' width='44' height='56' rx='9' fill='url(%23g)'/%3E%3Crect x='16' y='11' width='32' height='36' rx='5' fill='%2308090e' fill-opacity='0.35'/%3E%3Ccircle cx='32' cy='53' r='2.5' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,12 +37,12 @@
         <button id="btn-group-artms" class="group-tab active" data-group="artms" role="tab" aria-selected="true">
           <span class="group-dot artms-dot"></span>
           <span class="group-name">ARTMS</span>
-          <span class="group-meta" id="meta-artms">82種 · 407張</span>
+          <span class="group-meta" id="meta-artms">5人 · 425張</span>
         </button>
         <button id="btn-group-triples" class="group-tab" data-group="triples" role="tab" aria-selected="false">
           <span class="group-dot triples-dot"></span>
           <span class="group-name">tripleS</span>
-          <span class="group-meta" id="meta-triples">39種 · 804張</span>
+          <span class="group-meta" id="meta-triples">24人 · 1,127張</span>
         </button>
       </div>
 
@@ -75,7 +75,7 @@
         <button id="tab-album" class="view-tab" data-view="album" role="tab" aria-selected="false">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <span>收藏圖鑑</span>
-          <span class="tab-pill" id="album-tab-badge">0 / 407</span>
+          <span class="tab-pill" id="album-tab-badge">0 / 425</span>
         </button>
       </div>
 
@@ -87,11 +87,11 @@
         </div>
         <div class="stat-chip">
           <span class="stat-label">圖鑑收集</span>
-          <span class="stat-val mono" id="stat-unique-cards">0 / 407</span>
+          <span class="stat-val mono" id="stat-unique-cards">0 / 425</span>
         </div>
         <div class="stat-chip">
           <span class="stat-label">編號解鎖</span>
-          <span class="stat-val mono" id="stat-unique-types">0 / 82</span>
+          <span class="stat-val mono" id="stat-unique-types">0 / 100</span>
         </div>
         <div class="stat-chip progress-chip">
           <div class="progress-top">
@@ -114,11 +114,11 @@
             <div>
               <div class="hero-eyebrow" id="hero-eyebrow">ARTMS · MODHAUS 5TH ANNIVERSARY</div>
               <h2 class="hero-title" id="hero-title">Reprint Series 均等機率卡池</h2>
-              <p class="hero-desc" id="hero-pool-info">目前卡池共 407 張（82 種編號）｜每張卡片機率完全相同：0.2457%（1 / 407）</p>
+              <p class="hero-desc" id="hero-pool-info">目前卡池共 425 張｜每張卡片機率完全相同：0.2353%（1 / 425）</p>
             </div>
             <div class="hero-controls-right">
               <label class="pool-select-wrap">
-                <span class="control-label">抽卡成員池</span>
+                <span class="control-label">抽卡成員池（對應官網各成員卡池）</span>
                 <select id="gacha-member-filter" class="select-input">
                   <option value="ALL">全部成員（全池均等）</option>
                 </select>
@@ -136,6 +136,9 @@
               </label>
             </div>
           </div>
+
+          <!-- Quick Member Pool Strip -->
+          <div id="member-pill-bar" class="member-pill-bar" aria-label="快速選擇成員卡池"></div>
 
           <!-- Pull Action Buttons -->
           <div class="pull-buttons">
@@ -239,7 +242,7 @@
         </div>
 
         <div class="toolbar-footer">
-          <span id="album-filter-summary" class="muted-text">顯示 407 張卡片</span>
+          <span id="album-filter-summary" class="muted-text">顯示 425 張卡片</span>
           <span class="muted-text">圖片來源：<a href="https://cosmoexplorer.net/" target="_blank" rel="noopener noreferrer" class="ext-link">cosmoexplorer.net</a></span>
         </div>
       </div>

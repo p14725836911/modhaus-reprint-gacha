@@ -135,6 +135,7 @@
     heroEyebrow: $("hero-eyebrow"),
     heroTitle: $("hero-title"),
     heroPoolInfo: $("hero-pool-info"),
+    memberPillBar: $("member-pill-bar"),
     gachaMemberFilter: $("gacha-member-filter"),
     gachaSeasonFilter: $("gacha-season-filter"),
     toggleFastPull: $("toggle-fast-pull"),
@@ -228,19 +229,62 @@
     return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
+  function formatMemberLabel(groupKey, member, idx) {
+    if (groupKey === "triples") {
+      return `S${idx + 1} ${member}`;
+    }
+    return member;
+  }
+
+  function renderMemberPillBar() {
+    const data = getGroupData();
+    const gs = getGroupState();
+    const frag = document.createDocumentFragment();
+
+    const totalOwned = Object.keys(gs.owned).length;
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "member-pill" + (gachaMemberFilter === "ALL" ? " active" : "");
+    allBtn.innerHTML = `<span>全部成員</span><span class="mp-cnt">${totalOwned}/${data.cards.length}</span>`;
+    allBtn.addEventListener("click", () => {
+      gachaMemberFilter = "ALL";
+      els.gachaMemberFilter.value = "ALL";
+      updateHeaderAndStats();
+    });
+    frag.appendChild(allBtn);
+
+    data.members.forEach((m, idx) => {
+      const mCards = data.cards.filter((c) => c.member === m);
+      const mOwned = mCards.filter((c) => Boolean(gs.owned[c.id])).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "member-pill" + (gachaMemberFilter === m ? " active" : "");
+      btn.innerHTML = `<span>${formatMemberLabel(currentGroup, m, idx)}</span><span class="mp-cnt">${mOwned}/${mCards.length}</span>`;
+      btn.addEventListener("click", () => {
+        gachaMemberFilter = m;
+        els.gachaMemberFilter.value = m;
+        updateHeaderAndStats();
+      });
+      frag.appendChild(btn);
+    });
+
+    els.memberPillBar.innerHTML = "";
+    els.memberPillBar.appendChild(frag);
+  }
+
   // Populate dropdowns when switching groups
   function populateGroupSelectors() {
     const data = getGroupData();
 
     // Gacha member selector
-    els.gachaMemberFilter.innerHTML = `<option value="ALL">全部成員（全池均等 · ${data.members.length}人）</option>`;
-    for (const m of data.members) {
+    els.gachaMemberFilter.innerHTML = `<option value="ALL">全部成員（全池均等 · ${data.cards.length}張）</option>`;
+    data.members.forEach((m, idx) => {
       const count = data.cards.filter((c) => c.member === m).length;
       const opt = document.createElement("option");
       opt.value = m;
-      opt.textContent = `${m}（${count} 張）`;
+      opt.textContent = `${formatMemberLabel(currentGroup, m, idx)}（${count} 種）`;
       els.gachaMemberFilter.appendChild(opt);
-    }
+    });
     els.gachaMemberFilter.value = gachaMemberFilter;
 
     // Gacha season selector
@@ -256,12 +300,13 @@
 
     // Album member selector
     els.albumMemberFilter.innerHTML = `<option value="ALL">全部成員（${data.members.length}人）</option>`;
-    for (const m of data.members) {
+    data.members.forEach((m, idx) => {
+      const count = data.cards.filter((c) => c.member === m).length;
       const opt = document.createElement("option");
       opt.value = m;
-      opt.textContent = m;
+      opt.textContent = `${formatMemberLabel(currentGroup, m, idx)}（${count} 種）`;
       els.albumMemberFilter.appendChild(opt);
-    }
+    });
     els.albumMemberFilter.value = albumMemberFilter;
   }
 
@@ -290,8 +335,12 @@
       els.heroPoolInfo.textContent = "目前篩選條件下沒有符合的卡片，請調整成員或季別條件。";
     } else {
       const probPct = (100 / pool.length).toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
-      els.heroPoolInfo.textContent = `目前卡池共 ${pool.length} 張（${poolTypes} 種 Objekt 編號）｜每張卡片機率完全相同：${probPct}%（1 / ${pool.length}）`;
+      const ownedInPool = pool.filter((c) => Boolean(gs.owned[c.id])).length;
+      const poolLabel = gachaMemberFilter === "ALL" ? "全成員池" : `${gachaMemberFilter} 官方卡池`;
+      els.heroPoolInfo.textContent = `${poolLabel}共 ${pool.length} 張（已收 ${ownedInPool}/${pool.length} · ${poolTypes} 種編號）｜單張機率完全相同：${probPct}%（1 / ${pool.length}）`;
     }
+
+    renderMemberPillBar();
 
     const disabled = pool.length === 0;
     els.btnPull1.disabled = disabled;
@@ -850,8 +899,8 @@
   });
 
   // Init metadata labels
-  els.metaArtms.textContent = `${CATALOG.artms.objektTypeCount}種 · ${CATALOG.artms.cards.length}張`;
-  els.metaTriples.textContent = `${CATALOG.triples.objektTypeCount}種 · ${CATALOG.triples.cards.length}張`;
+  els.metaArtms.textContent = `${CATALOG.artms.members.length}人 · ${CATALOG.artms.cards.length.toLocaleString()}張`;
+  els.metaTriples.textContent = `${CATALOG.triples.members.length}人 · ${CATALOG.triples.cards.length.toLocaleString()}張`;
 
   populateGroupSelectors();
   updateHeaderAndStats();
